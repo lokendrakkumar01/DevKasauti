@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowUpRight, Braces, CheckCircle2, CircleHelp, Code2, Github, RefreshCw, ShieldCheck, Sparkles } from 'lucide-react';
 import { api } from './lib/api.js';
+import ChallengeMarketplace from './components/ChallengeMarketplace.jsx';
 
 const pillars = [
   { icon: Code2, title: 'Real work, real proof', text: 'Build against practical briefs and show the decisions behind your code.' },
@@ -43,6 +44,7 @@ export default function App() {
       <header className="site-header page-width">
         <a className="brand" href="#top" aria-label="DevKasauti home"><span className="brand-mark"><Braces size={19} /></span>devkasauti<span className="brand-period">.</span></a>
         <nav className="desktop-nav" aria-label="Main navigation">
+          <a href="#challenges">Challenges</a>
           <a href="#why">Why DevKasauti</a>
           <a href="#workflow">How it works</a>
           <a href="#for-teams">For teams</a>
@@ -56,7 +58,7 @@ export default function App() {
           <h1>Don't just show<br />your skills. <span>Prove them.</span></h1>
           <p className="hero-description">Build real projects. Explain your decisions. Give every skill a story backed by work.</p>
           <div className="hero-actions">
-            <a className="button-primary" href="#get-started">Start proving your skills <ArrowUpRight size={17} /></a>
+            <a className="button-primary" href="#challenges">Explore challenges <ArrowUpRight size={17} /></a>
             <a className="text-link" href="#why">Explore the platform <span>↓</span></a>
           </div>
           <div className="hero-note"><span className="avatar-stack" aria-hidden="true"><i>A</i><i>R</i><i>K</i></span><span>Built for India's next generation of developers</span></div>
@@ -76,8 +78,10 @@ export default function App() {
         <div className="hero-grid-label">01 <span /> PROOF OVER PROMISES</div>
       </section>
 
+      <ChallengeMarketplace onApiStatus={setApiState} />
+
       <section className="why-section page-width" id="workflow">
-        <div className="section-heading"><div className="eyebrow"><span className="eyebrow-dot" /> PLANNED WORKFLOW</div><h2>From project to <span>proof.</span></h2><p>This is the intended workflow. Submissions and accounts are not enabled in this preview yet.</p></div>
+        <div className="section-heading"><div className="eyebrow"><span className="eyebrow-dot" /> HOW IT WORKS</div><h2>From project to <span>proof.</span></h2><p>Explore a brief, build the project, and keep track of what you want to work on next.</p></div>
         <div className="pillar-grid">{steps.map((step, index) => <article className="pillar" key={step.title}><div className="pillar-top"><span className="pillar-icon"><Code2 size={18} /></span><span className="pillar-index">0{index + 1}</span></div><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
       </section>
 
@@ -92,7 +96,7 @@ export default function App() {
       </section>
 
       <section className="why-section page-width" id="get-started">
-        <div className="section-heading"><div className="eyebrow"><span className="eyebrow-dot" /> EARLY PREVIEW</div><h2>Ready to get <span>started?</span></h2><p>Registration, challenge submissions, and dashboards are not enabled yet. This deployment currently demonstrates the landing page and API health connection.</p></div>
+        <div className="section-heading"><div className="eyebrow"><span className="eyebrow-dot" /> YOUR NEXT STEP</div><h2>Ready to get <span>started?</span></h2><p>Browse the challenge briefs above. Saved and started briefs are kept in this browser; accounts and repository submissions are not enabled yet.</p></div>
         <div className="hero-actions" style={{ justifyContent: 'center' }}>
           <button className="button-primary" type="button" onClick={() => void checkApi()} disabled={apiState === 'checking'} aria-live="polite">
             <RefreshCw size={16} className={apiState === 'checking' ? 'animate-spin' : ''} />

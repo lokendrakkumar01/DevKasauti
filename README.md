@@ -109,3 +109,9 @@ The first screen applies the requested palette: `#080B16` page, `#0D1222`/`#1118
 ## Phase boundary
 
 The health route and starter UI are real. Database schemas, account flows, GitHub access, review/Viva, recruiter/college features, worker queues, and payments have not been implemented in this phase. No sample candidate metrics in the illustration are connected to API data; replace that visual with live authenticated data when the dashboard phase begins.
+
+## Challenge marketplace preview
+
+The public challenge catalog is available at `GET /api/challenges`; filter with `q`, `difficulty`, `skill`, and `sort`. `GET /api/challenges/:slug` returns the full brief. The four briefs are explicitly sample data and are served by the API module, not MongoDB. The browser supports searching, filtering, sorting, opening a brief, saving, and starting challenges. Saved and started IDs persist in that browser's local storage; they are not tied to an account or synchronized across devices. Repository submissions, authentication, and admin-managed challenge data are not enabled yet.
+
+Run API checks with `npm test --prefix apps/api`. Build the frontend with `npm run build`.
